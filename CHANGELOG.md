@@ -16,7 +16,7 @@
 ## [v1.5.0] - 2026-12-12
 
 ### Added
-- `skills/wechat-article-writer/references/published_html/`：**53 篇分类历史推送定稿 HTML 参考库** + `INDEX.md`（按「科教与深度长文 / 活动预告与会议通知 / 赛事与招募通知 / 新闻稿与活动回顾 / 产品与社区发布」5 类整理，正文大图替换为保留原 `<img>` 标签与内联样式的轻量 SVG 占位图，尾部 Logo/二维码直链 `assets/tashan_footer/`）。
+- `skills/wechat-article-writer/references/published_html/`：**52 篇分类历史推送定稿 HTML 参考库** + `INDEX.md`（按「科教与深度长文 / 活动预告与会议通知 / 赛事与招募通知 / 新闻稿与活动回顾 / 产品与社区发布」5 类整理，正文大图替换为保留原 `<img>` 标签与内联样式的轻量 SVG 占位图，尾部 Logo/二维码直链 `assets/tashan_footer/`）。
 - `skills/wechat-article-writer/assets/tashan_footer/footer_template.html`、`gif.gif` 与 `skills/wechat-article-writer/scripts/add_footer.py`：协会通用尾部模板真源、完整素材与一键 base64 注入脚本（默认 `--mode none` 不编造署名，支持 `--signature-line` / `--mode personal|team`）。
 
 ### Changed

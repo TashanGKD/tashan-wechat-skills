@@ -12,7 +12,7 @@ description: 为他山学科交叉公众号撰写或改写文章，也将已有 
 | 层级 | 文档 | 需要理解的概念 |
 |---|---|---|
 | **D0 写作根（撰写/改写必读）** | `references/写作习惯与风格手册.md` | **先于一切**：文章风格/语言/标题/结构以写作习惯手册为根；素材由用户或组织材料提供，不凭空创作 |
-| **D3 规范与定稿参考** | `references/published_html/INDEX.md` + `references/写作习惯与风格手册.md` | **53 篇分类历史定稿 HTML 参考库**（科教长文 / 活动预告与会议通知 / 赛事招募 / 新闻稿回顾 / 产品社区发布），动工前按文章类型先读 1–2 篇同类定稿对照结构与样式 |
+| **D3 规范与定稿参考** | `references/published_html/INDEX.md` + `references/写作习惯与风格手册.md` | **52 篇分类历史定稿 HTML 参考库**（科教长文 / 活动预告与会议通知 / 赛事招募 / 新闻稿回顾 / 产品社区发布），动工前按文章类型先读 1–2 篇同类定稿对照结构与样式 |
 | **D4 运行时数据与尾部资产** | `references/微信公众号发布手册.md` + `assets/tashan_footer/` + `scripts/add_footer.py` | 排版规范（§2.8 引用规范 / §4 底部模板 / §5 发布前核查）+ 协会通用尾部模板、Logo/二维码原图与一键注入脚本 |
 
 **核心概念速查**：
@@ -25,7 +25,7 @@ description: 为他山学科交叉公众号撰写或改写文章，也将已有 
 
 - 排版与尾部规范：`references/微信公众号发布手册.md`（⚠️ §2.8 引用规范、§4 底部模板与色值、§5 发布前核查）
 - 写作风格手册：`references/写作习惯与风格手册.md` ← **撰写/改写必读**
-- **历史定稿 HTML 参考库**：`references/published_html/INDEX.md`（5 大类共 53 篇真实推送定稿 HTML，正文大图已替换为轻量占位图以便直接通读结构，尾部 Logo/二维码链接到 `assets/tashan_footer/`）
+- **历史定稿 HTML 参考库**：`references/published_html/INDEX.md`（5 大类共 52 篇真实推送定稿 HTML，正文大图已替换为轻量占位图以便直接通读结构，尾部 Logo/二维码链接到 `assets/tashan_footer/`）
 - **协会通用尾部资源**：`assets/tashan_footer/`（含 `footer_template.html`、`qrcode_candidate.png` 山形 Logo、`last.jpg` 公众号二维码、`logo_candidate.png`、`gif.gif`）
 - **尾部一键注入脚本**：`scripts/add_footer.py`（默认 `--mode none` 不编造署名；支持 `--signature-line 角色=姓名` 或 `--mode personal|team`，自动 base64 嵌入 Logo 与二维码）
 
