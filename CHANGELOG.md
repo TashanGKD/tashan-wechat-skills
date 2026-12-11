@@ -13,6 +13,16 @@
 
 ---
 
+## [v1.6.0] - 2026-12-12
+
+### Added
+- `skills/wechat-article-writer/scripts/build_preview.py`：新增在线网页预览与「一键复制正文」打包脚本。支持手机（375px）/ 微信宽屏（677px）视口切换、仅复制 `#wechat-article` 的一键复制按钮、自动拆离 base64/本地图片为独立静态文件、`--serve` 本地预览，以及通过环境变量（`WECHAT_PREVIEW_SSH_HOST` / `WECHAT_PREVIEW_REMOTE_DIR` / `WECHAT_PREVIEW_BASE_URL`）可选 `--publish` 推送到自有 HTTPS 预览站（或导出静态目录部署 GitHub Pages / Cloudflare Pages / Vercel）。
+
+### Changed
+- 更新 `wechat-article-writer/SKILL.md`、`document-pipeline/SKILL.md`、`微信公众号发布手册.md` 与 `README.md`，补充多图文章在线预览与一键复制流程说明。
+
+---
+
 ## [v1.5.0] - 2026-12-12
 
 ### Added

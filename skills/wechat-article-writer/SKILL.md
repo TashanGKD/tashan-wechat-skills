@@ -28,6 +28,7 @@ description: 为他山学科交叉公众号撰写或改写文章，也将已有 
 - **历史定稿 HTML 参考库**：`references/published_html/INDEX.md`（5 大类共 52 篇真实推送定稿 HTML，正文大图已替换为轻量占位图以便直接通读结构，尾部 Logo/二维码链接到 `assets/tashan_footer/`）
 - **协会通用尾部资源**：`assets/tashan_footer/`（含 `footer_template.html`、`qrcode_candidate.png` 山形 Logo、`last.jpg` 公众号二维码、`logo_candidate.png`、`gif.gif`）
 - **尾部一键注入脚本**：`scripts/add_footer.py`（默认 `--mode none` 不编造署名；支持 `--signature-line 角色=姓名` 或 `--mode personal|team`，自动 base64 嵌入 Logo 与二维码）
+- **在线预览与一键复制脚本**：`scripts/build_preview.py`（给微信 HTML 打包预览壳：手机 375px / 微信 677px 宽度切换 + 一键复制纯正文按钮；支持 `--serve` 本地预览、`--base-url` 拆图转公网 HTTPS 解决多图粘进微信失败问题，以及通过环境变量 `--publish` 推送到自有静态预览站或导出目录部署 GitHub Pages / Cloudflare Pages / Vercel）
 
 ---
 
@@ -43,7 +44,7 @@ description: 为他山学科交叉公众号撰写或改写文章，也将已有 
       1. 对照 references/published_html/INDEX.md 选择同类定稿 HTML 参考版式
       2. 忠实保留原文措辞、结构、图片与图注，只做必要内联样式整理
       3. 使用 assets/tashan_footer/ 与 scripts/add_footer.py 拼接协会通用尾部
-      4. 逐项核对文字、时间、单位、图片与移动端宽度
+      4. 核对交付物；需要发链接审阅或多图（≥8张）粘贴进公众号时，用 scripts/build_preview.py 生成在线预览页与一键复制入口
 
 要求撰写、补写、改写、配图或审核内容
   → target_format = html, mode = article

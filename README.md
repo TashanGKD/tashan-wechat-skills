@@ -54,7 +54,7 @@
 
 | Skill | 目录 | 作用 |
 |---|---|---|
-| **wechat-article-writer** | [`skills/wechat-article-writer`](skills/wechat-article-writer/SKILL.md) | **入口**：双入口（`mode=wechat_convert` 忠实排版导出 / `mode=article` 写作改写），内置 52 篇分类历史定稿 HTML 参考库、协会通用尾部资产与 `scripts/add_footer.py` |
+| **wechat-article-writer** | [`skills/wechat-article-writer`](skills/wechat-article-writer/SKILL.md) | **入口**：双入口（`mode=wechat_convert` 忠实排版导出 / `mode=article` 写作改写），内置 52 篇分类历史定稿 HTML 参考库、协会通用尾部资产、`scripts/add_footer.py` 与 `scripts/build_preview.py`（在线预览与一键复制） |
 | **document-pipeline** | [`skills/document-pipeline`](skills/document-pipeline/SKILL.md) | **引擎**：研究→草稿→逻辑自检→真实性校对→画图→（可选）审稿→引用规范→格式转换 |
 | **article-proofreading** | [`skills/article-proofreading`](skills/article-proofreading/SKILL.md) | 审稿（可选）：AI 腔 / 标题 4 类错误 / 绝对表达 / 结构 / 结语 |
 | **ai-image-generator** | [`skills/ai-image-generator`](skills/ai-image-generator/SKILL.md) | 配图能力层：模型选择、DashScope 调用、多视角、风格库、配图索引 |
