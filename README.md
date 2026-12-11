@@ -26,7 +26,7 @@
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
 </p>
 
-> **核心用法**：把已有手稿（word / md / txt）排版并导出为他山公众号微信 HTML——自动加内容摘要、完善引用规范、套用底部模板；**审稿为可选**。也支持从零写作与补全。
+> **核心用法**：支持双入口——① **现成文稿纯转换（`mode=wechat_convert`）**：把已有 Word / MD / HTML 忠实转为可复制到公众号编辑器的微信 HTML，对照 **53 篇分类定稿 HTML 参考库**排版并一键拼接协会通用尾部（不改词、不编造署名）；② **撰写与补全（`mode=article`）**：从零写作、改写、配图与引用规范检查；**审稿为可选**。
 
 ---
 
@@ -54,7 +54,7 @@
 
 | Skill | 目录 | 作用 |
 |---|---|---|
-| **wechat-article-writer** | [`skills/wechat-article-writer`](skills/wechat-article-writer/SKILL.md) | **入口**：把手稿排版导出为微信 HTML（核心）；也支持从零写作 |
+| **wechat-article-writer** | [`skills/wechat-article-writer`](skills/wechat-article-writer/SKILL.md) | **入口**：双入口（`mode=wechat_convert` 忠实排版导出 / `mode=article` 写作改写），内置 53 篇分类历史定稿 HTML 参考库、协会通用尾部资产与 `scripts/add_footer.py` |
 | **document-pipeline** | [`skills/document-pipeline`](skills/document-pipeline/SKILL.md) | **引擎**：研究→草稿→逻辑自检→真实性校对→画图→（可选）审稿→引用规范→格式转换 |
 | **article-proofreading** | [`skills/article-proofreading`](skills/article-proofreading/SKILL.md) | 审稿（可选）：AI 腔 / 标题 4 类错误 / 绝对表达 / 结构 / 结语 |
 | **ai-image-generator** | [`skills/ai-image-generator`](skills/ai-image-generator/SKILL.md) | 配图能力层：模型选择、DashScope 调用、多视角、风格库、配图索引 |

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>科学数据也是一种语言：从 Sci-nanoGPT 到 AI Scientist 的开源实操</title></head><body style="margin:0;background:#fff;">
+<section id="wechat-article" style="box-sizing:border-box;width:100%;max-width:677px;margin:0 auto;padding:22px 18px 44px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0;background:#fff;color:#333;overflow-wrap:anywhere;word-break:normal;"><section id="about-greenbook" style="box-sizing:border-box;width:100%;max-width:100%;border:1px solid #b0d4d6;border-radius:4px;background:#f8fbfb;padding:18px 16px;margin:0 0 36px;"><h2 style="font-size:18px;line-height:1.65;color:rgb(111,167,170);font-weight:700;margin:0 0 14px;">关于他山绿皮书</h2><p style="font-size:15px;line-height:1.9;color:#555;margin:0 0 18px;">《他山绿皮书·科学智能实战手册》由他山科学智能社区发起编写，面向 Agent for Science 前沿研究与实践，汇集不同学科的研究方法、实操代码与实验经验，帮助科学探索者从理解方法走向动手实践，并在已有成果上继续探索。首版围绕模型、评测、训练三条主线，每章配套开源代码、实验记录及可在魔搭云端运行的交互式 Notebook。本文为手册第一章，欢迎同行阅读、实践与参与共建，共同积累开放、可复现的科学智能学习资源。</p><p style="font-size:14px;line-height:1.85;margin:0 0 19px;color:#666;"><strong style="font-weight:700;color:#1a1a1a;">他山绿皮书｜在线阅读</strong><br><a href="https://modelscope.cn/gallery/Tashanworld/tashan-agent4s-cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">https://modelscope.cn/gallery/Tashanworld/tashan-agent4s-cookbook</a></p><p style="font-size:14px;line-height:1.85;margin:0;color:#666;"><strong style="font-weight:700;color:#1a1a1a;">GitHub 开源仓库</strong><br><a href="https://github.com/TashanGKD/tashan-agent4s-cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">https://github.com/TashanGKD/tashan-agent4s-cookbook</a></p></section><section id="source-article"><h1 style="font-size:26px;line-height:1.5;color:#1a1a1a;font-weight:700;letter-spacing:0;margin:0 0 20px;text-align:center;">科学数据也是一种语言：从 Sci-nanoGPT 到 AI Scientist 的开源实操</h1>
+<p id="author-byline" style="font-size:14px;line-height:1.8;color:#777;text-align:center;margin:0 0 22px;">李瑀旸｜他山科学智能社区</p><section id="author-bio"><h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">作者介绍</h2><p style="font-size:17px;line-height:1.9;color:#1a1a1a;font-weight:700;margin:0 0 2px;">李瑀旸</p><p style="font-size:14px;line-height:1.85;color:#777;margin:0 0 14px;">·他山科学智能社区</p><p style="font-size:15px;line-height:1.9;color:#555;margin:0 0 24px;">中国科学院大学天体物理学博士生 | 国科大他山协会会长 | 他山科学智能社区联合创始人 | 中科院院长奖获得者</p></section><p id="article-cover" style="text-align:center;margin:0 0 28px;line-height:0;"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E7%A7%91%E5%AD%A6%E6%95%B0%E6%8D%AE%E4%B9%9F%E6%98%AF%E4%B8%80%E7%A7%8D%E8%AF%AD%E8%A8%80%EF%BC%9A%E5%8E%9F%E6%96%87%E7%AB%A0%E8%8A%82%E5%B0%81%E9%9D%A2%20%28117KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" alt="科学数据也是一种语言：原文章节封面" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;"></p><blockquote style="margin:24px 0 32px;padding:0 0 0 14px;border-left:3px solid #b0d4d6;">
+<p style="font-size:15px;line-height:1.9;color:#666;margin:0 0 12px;"><strong style="font-weight:700;color:#1a1a1a;">从 Sci-nanoGPT 到 AI Scientist 的开源实操</strong></p>
+<p style="font-size:15px;line-height:1.9;color:#666;margin:0 0 12px;"><strong style="font-weight:700;color:#1a1a1a;">适用读者</strong>　想亲手搭建科学基座模型或亲自跑通 AI Scientist 流程的同学以及研究者<br>
+<strong style="font-weight:700;color:#1a1a1a;">运行方式</strong>　通过魔搭 Notebook 免费 CPU 直接跑，或使用本地电脑 CPU 跑（无需 GPU 和密钥）<br>
+<strong style="font-weight:700;color:#1a1a1a;">开源仓库</strong>  <a href="https://www.modelscope.cn/models/Tashanworld/Sci-nanoGPT-Cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">他山科学智能社区 · Sci-nanoGPT-Cookbook</a>。配套 Notebook 可在<a href="https://modelscope.cn/gallery/Tashanworld/Sci-nanoGPT" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">魔搭灵感流</a>运行，也可查看<a href="https://www.modelscope.cn/models/Tashanworld/Sci-nanoGPT-Cookbook/file/view/master/notebooks/eleven_fields.ipynb" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">notebooks/eleven_fields.ipynb 源文件</a>。<br>
+<strong style="font-weight:700;color:#1a1a1a;">难度与耗时</strong>　难度较低。核心数据已离线打包入仓，跑通整本 Notebook 耗时较短</p>
+</blockquote>
+<hr style="border:0;border-top:1px solid #e8eeee;margin:32px 0;">
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">01 Stars are my ____?</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">将四万行的莎士比亚台词交给一个 4 层的小模型训练，让其接续 <code style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;color:#3f6265;overflow-wrap:anywhere;">The stars are my</code> 预测：</p>
+<pre style="box-sizing:border-box;max-width:100%;margin:20px 0 26px;padding:14px 12px;background:#f6f7f7;border:1px solid #e8eeee;border-radius:4px;font-size:12px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;text-align:left;"><code class="language-text" style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:1.85;color:#394b50;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;">The stars are my words.
+</code></pre>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这句话看着挺像句台词？但其实模型不懂英文，更不懂莎士比亚。模型只是把台词拆成字母(组合)、标点和空格，在训练时每看前面几个字母，就猜下一个是什么，猜错了将参数进行调整。而猜对与否的标准答案本身就在接续台词中，不用人去额外标记，这个过程叫预训练。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这套语言部分的代码来自 Andrej Karpathy 的教学项目 nanoGPT。去掉 nano，平时用的大语言模型（如 GPT），干的也是同一件事：不过是把台词换成互联网上的海量文字，把可调整的参数量放大成千上万倍以适配不同场景，但核心还是猜下一个字母(组合)、标点和空格，即语言 token。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">当然，这种预训练完的大语言模型虽明白人类的语言表达习惯，但只擅长接续，不擅长聊天问答。要让它将理解的语言表达模式应用在具体场景，还得拿带少量标注答案的任务样例再教它一下，这类具体场景则叫下游任务。大语言模型要和人聊天，所以它的下游是问答对：面对人提出的问题，利用学习到的语言规律进行回答；它已经读过海量没有标记的文本，再学有标记的问答就用不了多少样本。</p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="下一字符预测与任务读出" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E4%B8%8B%E4%B8%80%E5%AD%97%E7%AC%A6%E9%A2%84%E6%B5%8B%E4%B8%8E%E4%BB%BB%E5%8A%A1%E8%AF%BB%E5%87%BA%20%2896KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 1　预训练从前文预测下一个字符（图中以词块示意，实际按字符切分），任务读出用少量标注学习具体问题。</em></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这时，再回头看看最初的 <code style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;color:#3f6265;overflow-wrap:anywhere;">The stars are my words.</code>，或许也会有一些新的启发：要是将台词换成蛋白质氨基酸序列、天体光度变化序列、地球气象监测序列这类科学数据，下游换成科研关心的科学问题，这套办法还灵吗？</p>
+<hr style="border:0;border-top:1px solid #e8eeee;margin:32px 0;">
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">02 将星光当作语言</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">语言由字词组成，科学数据由特征单元组成。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">以 NASA 的 TESS（凌日系外行星巡天卫星）为例。这颗 2018 年发射的太空望远镜会持续盯着全天数十万颗明亮恒星，每隔 2 分钟记录一次亮度，观测数据全部向公众开放。2026 年 11 月，OpenAI 刚披露过两个用 AI 探索这类公开巡天数据的案例：有人借助其科研推理模型 Astra 筛选了 TESS 等公开库里约 1,900 万颗恒星的数据，初筛出 49 个系外行星候选体并提交给了 NASA 团队；另一位工程师用 Codex 扫描开普勒望远镜约 10 万颗恒星，检出的两个候选信号也得到了 SETI 研究所天文学家的独立复核。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">想象一下，当我们观测一颗亮度基本不变的恒星，当有系外行星从恒星前方经过时，这个小黑点会使得亮度短暂掉下去一个小坑，相应的亮度随时间变化的曲线类似下图。</p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="凌星几何与 TESS 实测分块" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E5%87%8C%E6%98%9F%E5%87%A0%E4%BD%95%E4%B8%8E%20TESS%20%E5%AE%9E%E6%B5%8B%E5%88%86%E5%9D%97%20%2886KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 2　行星遮挡恒星时，亮度短暂下降。下图的 TESS 实测星光每小时切成一个 token。</em></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这种情况下，我们取 16 小时的连续观测，按每 15 分钟合并成一个亮度点，一共 64 个点；再把连续 4 个点（也就是 1 小时星光）打包成一个 token，一条完整观测正好切成 16 个星光 token。</p>
+<pre style="box-sizing:border-box;max-width:100%;margin:20px 0 26px;padding:14px 12px;background:#f6f7f7;border:1px solid #e8eeee;border-radius:4px;font-size:12px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;text-align:left;"><code class="language-python" style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:1.85;color:#394b50;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;"># Notebook 第 02 节：切 token 与编码器
+x0 = {k: v[0] for k, v in
+      raw_task["A"][0].items()}
+eleven.show_tokens(FIELD, x0)
+print(eleven.network(FIELD).encoder)
+# --- 输出 ---
+# 16 个 token，每个 token 是 4 个数
+# token 1： [-0.622, -0.804, -0.723, -0.804]
+# PatchEncoder(
+#   (project): Linear(4 -&gt; 32)
+#   (to_patch): Linear(32 -&gt; 4)
+# )
+</code></pre>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">别的科学数据当然也可以照这个办法进行切分。比如，蛋白质每个氨基酸算一个 token，DNA 和 RNA 的每个碱基算一个，小分子按结构式里的记号切，晶体把晶格算第 1 个、之后每个原子各算 1 个，监测图像按 4×4 的像素块切……切好以后的科学数据变成了一串排好顺序、具备先验特征的科学 token，模型照旧看前面、猜下一个。与前文对应，我们把这样构成的序列称作科学语言。仓库里我们准备了 10 个科学方向（6 个来自真实观测或量子力学计算，另 4 个为模拟对照），每个方向配一个下游科学目标，带标注的样本都给了 32 个。</p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">表 1　十个方向的 token、下游问题和数据来源</em></p>
+<table style="width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.8;margin:14px 0 27px;">
+<thead>
+<tr>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:17%;">方向</th>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:23%;">一个 token 是什么</th>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:38%;">下游要回答的问题</th>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:22%;">来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">光变曲线</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">1 小时星光</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">筛查系外行星凌星（同主干反演凌星时长与半径比）</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">真实 NASA TESS</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">蛋白质</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">1 个氨基酸</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">片段在色谱仪里多久流出</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">真实实验</td>
+</tr>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">DNA</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">1 个碱基</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">判断人类基因窗口中心是否是 5' 剪接位点</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">真实人类基因组</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">RNA</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">1 个碱基</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">预测天然 RNA 二级结构的碱基配对堆叠稳定能</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">真实结构库</td>
+</tr>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">小分子</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">结构式里的 1 个记号</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">预测分子的 HOMO–LUMO 电子能隙</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">量子计算</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">晶体</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">晶格 1 个，每个原子各 1 个</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">预测无机晶体抵抗压缩的体积模量</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">量子计算</td>
+</tr>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">三维结构</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">距离表里的 4×4 小块</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">分子链两端相距多远</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">模拟生成</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">天气场</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">同一 4×4 小块的连续 4 帧</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">移动亮斑序列里亮斑多亮</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">模拟生成</td>
+</tr>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">扩散场</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">4 个相邻位置的连续 4 帧</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">环上物质扩散得多快</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">模拟生成</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">天文图像</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">1 个 4×4 像素块</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">图像里的星点有多模糊</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">模拟生成</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这 10 个方向用的是同一个特征学习主干。为了在普通电脑的 CPU 上也可以顺利运行，这里采用更轻的 2 层 nanoGPT，每层 2 个注意力头，向量 32 维。换不同科学方向时中间的结构不动，只换“两头”：前头是把数据切成 token 的编码器，后头是把加工后特征读成答案的读出头（多数方向冻住主干只训读出头，小分子能隙与晶体体积模量这类相对复杂场景则允许轻量微调）。</p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="三类编码器与两层 nanoGPT 主干" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E4%B8%89%E7%B1%BB%E7%BC%96%E7%A0%81%E5%99%A8%E4%B8%8E%E4%B8%A4%E5%B1%82%20nanoGPT%20%E4%B8%BB%E5%B9%B2%20%28154KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 3　三类编码器接入同一种两层主干，各方向独立训练权重。</em></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">整个模型只有 26,309 到 34,104 个参数，每个方向各训一套权重。</p>
+<p style="font-size:15px;line-height:1.9;color:#49676a;margin:16px 0 26px;"><strong style="font-weight:700;color:#1a1a1a;">动手试试</strong>　在 Notebook 里把默认的光变曲线换成表里任意一种数据，看看不同学科切出来的 token 长什么样。</p>
+<hr style="border:0;border-top:1px solid #e8eeee;margin:32px 0;">
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">03 预训练学到了什么，又怎么用来找系外行星</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">预训练过程和台词一样，只是这回一个 token 不再是字母字符，而是 1 小时的 4 个亮度点，所以模型读完前几个小时以后，要报的是下一小时那 4 个亮度点，报出来和真实值差多少就是待优化的损失。整个过程里，后一段就是前一段的预测标签，同样不用人去标。模型这样一段一段往后猜，便学到了星光平稳起伏与短暂变暗的整体变化特征。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">预训练用的 100 颗恒星按恒星编号与测试星严格隔离，其中七成多是无凌星的普通背景恒星，沿 27 天均匀切片后，九成以上片段都是正常星光，行星凌星自然只占约 2.5%。咱们分别给它 200、800、3,200、12,800 段无标签星光，在没读过的样本上损失逐步降低 0.456、0.425、0.405、0.392，读得越多猜得越准。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这时候科学需求来了：给你一段 16 小时星光，咱们既想判断里面有没有系外行星凌星（分类），还想进一步反演凌星持续时长 <span style="font-style:italic;white-space:nowrap;">T<sub style="font-size:75%;line-height:0;vertical-align:sub;">14</sub></span> 和行星恒星半径比 <span style="font-style:italic;white-space:nowrap;">R<sub style="font-size:75%;line-height:0;vertical-align:sub;">p</sub>/R<sub style="font-size:75%;line-height:0;vertical-align:sub;">⋆</sub></span>（参数估计）。这些答案当然都需要从真实数据的变化特征里提取，而这部分模型在预训练时已经学会了。所以特征提取的部分不用改，要换的只有输出模块。原来的输出把特征变成下一段的 4 个亮度点，现在按需求换头——做筛查就换成一个线性分类头，把同样的特征变成有凌星的概率；做物理参数反演就换成线性回归头，直接输出时长或半径比。单独训练这些头，就是在适配不同的新任务。每个任务带答案的样本都只有 32 个，少也够用，因为它们只负责教会输出怎么读特征并输出需求结果，特征本身不靠它们来学。这就是基座模型适配多场景的办法：把从大量无标签数据里学到的东西，迁移到只有少量标签的同分布任务上。</p>
+<pre style="box-sizing:border-box;max-width:100%;margin:20px 0 26px;padding:14px 12px;background:#f6f7f7;border:1px solid #e8eeee;border-radius:4px;font-size:12px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;text-align:left;"><code class="language-python" style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:1.85;color:#394b50;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;"># Notebook 第 03 节：换 5 个种子，冻住主干只训线性头
+for n in [0, 200, 800, 3200]:
+    errs = []
+    for seed in SEEDS:   # 53、71、89、107、131
+        p, t = eleven.normalize(
+            FIELD, raw_parts, raw_task, seed)
+        m = eleven.pretrain(FIELD, p, n, seed)
+        err, gm = eleven.downstream(FIELD, m, t, seed)
+        errs.append(err)
+    print(f"{n:&gt;5} 条 -&gt; 误差 {np.mean(errs):.4f}")
+# 输出（留出恒星 A，凌星筛查概率误差，二选一瞎猜 0.5000）
+#     0 条 -&gt; 误差 0.3724
+#   200 条 -&gt; 误差 0.2917
+#   800 条 -&gt; 误差 0.2899
+#  3200 条 -&gt; 误差 0.2629
+</code></pre>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">没预训练的时候，主干是随机的，提不出有用的特征，32 个样本教出来的输出效果很差；预训练以后特征是现成的，32 个样本只用来教输出，三个任务就跟着一起变准。读过 12,800 段无标签星光后，凌星筛查误差从 0.3724 降到 0.2221（比不预训练低 40%），两组未见恒星的准确率分别从 68.9% / 67.4% 升到 85.4% / 82.8%；同一个冻住主干换上回归头后，凌星时长 <span style="font-style:italic;white-space:nowrap;">T<sub style="font-size:75%;line-height:0;vertical-align:sub;">14</sub></span> 误差分别降了 21% / 26%（压到 0.71 / 0.64 小时），行星恒星半径比 <span style="font-style:italic;white-space:nowrap;">R<sub style="font-size:75%;line-height:0;vertical-align:sub;">p</sub>/R<sub style="font-size:75%;line-height:0;vertical-align:sub;">⋆</sub></span> 分别降了 41% / 29%（压到 0.019 / 0.021），5 个种子全部改善。读得越多特征越好，下游也就越准。</p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="TESS 与莎剧的留出准确率" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3ETESS%20%E4%B8%8E%E8%8E%8E%E5%89%A7%E7%9A%84%E7%95%99%E5%87%BA%E5%87%86%E7%A1%AE%E7%8E%87%20%2896KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 4　五种子平均准确率。A、B 为独立留出组，水平虚线为随机猜测。</em></p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="凌星时长与半径比的反演误差" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E5%87%8C%E6%98%9F%E6%97%B6%E9%95%BF%E4%B8%8E%E5%8D%8A%E5%BE%84%E6%AF%94%E7%9A%84%E5%8F%8D%E6%BC%94%E8%AF%AF%E5%B7%AE%20%28110KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 5　冻结主干后，用 32 个标签估计凌星时长和半径比。水平虚线为各组的均值基线。</em></p>
+<p style="font-size:15px;line-height:1.9;color:#49676a;margin:16px 0 26px;"><strong style="font-weight:700;color:#1a1a1a;">动手试试</strong>　在 Notebook 里启动预训练与微调，再拿训好的模型处理真实恒星数据。</p>
+<hr style="border:0;border-top:1px solid #e8eeee;margin:32px 0;">
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">04 AutoResearch 智能体作为模型迭代器</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">训练迭代整体向好，因为里面很多训练设置是课前经过多次测试确认的，比如学习率、批大小、训多少步，每一项都影响损失。过往做模型研究，总是改一处、训一遍、看验证损失，降了留下，没降改回去。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">Karpathy 在 2026 年 3 月放出的 autoresearch 把这个循环交给了智能体。智能体只改 <code style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;color:#3f6265;overflow-wrap:anywhere;">train.py</code> 一个文件，里面是完整的模型、优化器和训练循环，什么都可以进行优化。每改一版，固定训 5 分钟，看验证集上的损失，比上一版低就留下，否则丢掉，一晚上能做上百来次。人过程中不碰代码，只写一份 <code style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;color:#3f6265;overflow-wrap:anywhere;">program.md</code> 告诉它该怎么迭代做研究。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">还是在 TESS 任务上探索，智能体只能改训练设置，模型结构不动。迭代 12 轮，每轮先读过往记录，再提一个没试过的训练配置。看起来前两轮它就找到了诀窍：固定样本预算下把批大小减半能多更新一倍次数，再配合 0.003 的 cosine 学习率衰减和梯度裁剪，收敛稳得多。12 轮下来，验证损失从 0.16013 降到 0.15407（换 5 个种子复核，验证损失与下游筛查全部改善）。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">到这一步，智能体已经自己在设计实验、执行、看反馈、再设计，这其实就是一个 AI Scientist 的雏形，或者更准确说是 AI Data Scientist。它照着一份调参经验一轮一轮迭代，结果越调越对——这是自进化。还可以再往前走一步。这份 <code style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;color:#3f6265;overflow-wrap:anywhere;">program.md</code> 经验原本是人写的，现在让它每做完一次，自己回头去改经验本身。经验改好了、积累了，下一次调对用的轮数就更少，选参越选越准——便是 RSI，递归自我改进。</p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="内环调参与外环改写经验" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E5%86%85%E7%8E%AF%E8%B0%83%E5%8F%82%E4%B8%8E%E5%A4%96%E7%8E%AF%E6%94%B9%E5%86%99%E7%BB%8F%E9%AA%8C%20%2891KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 6　内环根据实验结果调配置，外环根据多轮记录改写研究规则。</em></p>
+<p style="font-size:15px;line-height:1.9;color:#49676a;margin:16px 0 26px;"><strong style="font-weight:700;color:#1a1a1a;">动手试试</strong>　在 Notebook 里可以直接复现文中提及的最好配置；如果你有大模型接口密钥，也能放开开关让智能体现场再跑一轮。</p>
+<hr style="border:0;border-top:1px solid #e8eeee;margin:32px 0;">
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">05 模拟环境中的 AI Scientist：从物理反演到经验的自我改进</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">之前模型看 15 分钟间隔的星光，能把可能藏着行星的恒星先筛出来。但真到了科学研究确认这一步，还得把星光切回 2 分钟间隔的原始精度，回答两个更硬的问题：这到底是一颗真行星，还是两颗恒星互相遮挡造成的假阳样本？如果是真行星，它的轨道周期、尺寸和掠过位置分别是多少？</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">星光的形状记录了这些物理信息。行星越大，遮住的星光越多，坑就越深；从恒星正中掠过，进出干脆，坑底是平的 U 形；要是擦着恒星边缘过去，或者其实是食双星，坑就偏尖成 V 形，有时在轨道另一半还会冒出一个小次坑。所以反过来，可以从 2 分钟实测曲线的形状去推这几个物理参数，顺便分辨真假。</p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="三种遮挡几何及其光变" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E4%B8%89%E7%A7%8D%E9%81%AE%E6%8C%A1%E5%87%A0%E4%BD%95%E5%8F%8A%E5%85%B6%E5%85%89%E5%8F%98%20%2894KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 7　遮挡几何决定光变形状。三行依次为中央凌星、擦边掠食和双星互食。</em></p>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="三颗恒星的 TESS 实测光变" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E4%B8%89%E9%A2%97%E6%81%92%E6%98%9F%E7%9A%84%20TESS%20%E5%AE%9E%E6%B5%8B%E5%85%89%E5%8F%98%20%28424KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 8　TESS 两分钟实测光变：前两颗分别呈 U 形和 V 形，第三颗在相位 0.5 附近出现次食。</em></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">推的过程叫做正演。给定周期、时刻、行星恒星半径比、擦过位置和凌星时长这五个物理参数，按经典凌星物理模型（Mandel-Agol）算一遍，得到一条模拟光变曲线，再和 TESS 的 2 分钟实测曲线逐段比较，差值叫残差。五个参数合起来是一个物理假设，跑一次正演就是检验一次假设，残差告诉咱们假设是否与观测相符。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">到这里，正好又回到了之前那个循环。Agent 提一组参数，迭代跑一次正演，Agent 据残差提下一组假设。每颗星只给 10 次正演预算，怎么安排写在 <code style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;color:#3f6265;overflow-wrap:anywhere;">Skill.md</code> 的经验里。初版 Skill 只有三句通用原则，Agent 照着一步步调，残差越调越小，这是自进化；但初版过于保守，在测试里把八成以上的真行星都错杀成了假阳性。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">再往前走一步，就是改写 Skill 即经验本身（RSI）。外环让优化智能体读调参智能体的日志记录，分析哪些场景总是失败、失败在哪一步，然后改写 Skill 积累经验。我们按恒星编号分成三组：18 颗训练星用来产生调参记录，15 颗选择星用来把关（改写成效在这上面比旧 Skill 好才接受），20 颗盲测星（12 颗真行星 + 8 颗食双星假阳性）从头到尾不参与改写，只用来验证最终成绩。这和训练模型时分训练集、验证集、测试集是一个道理，防止 Skill 只对见过的恒星管用。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">外环改写了两轮正演 Skill，两轮都在选择星上更优，被留了下来。改完的 Skill 和初版最大的区别，是把盲目试错拆成了具备科学先验的具体步骤：比如先试半周期、原周期和双倍周期把周期确定；再盯着斜坡和肩部残差调时长和擦过位置，不靠压低半径比硬凑深度；算出的伴星超过两倍木星就直接判假阳性；坑底够平、伴星没超标时，则先保护为真行星。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">放到 20 颗盲测星上一共 40 次（每颗 2 轮，每轮 10 次正演），对比很直接：</p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">表 2　初版与改写后的 Skill 在 20 颗盲测星（共 40 次）上的对比</em></p>
+<table style="width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.8;margin:14px 0 27px;">
+<thead>
+<tr>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:44%;"></th>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:28%;">初版 Skill</th>
+<th style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;font-weight:700;background:#eaf2f2;color:#294f53;overflow-wrap:anywhere;word-break:break-word;width:28%;">改写后的 Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">总体判对</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">16/40</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">25/40</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">真行星留对</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">4/24</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">19/24</td>
+</tr>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">假阳性拦住</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">12/16</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">6/16</td>
+</tr>
+<tr style="background:#f8fafa;">
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">半径比中位误差</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">43.2%</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">27.6%</td>
+</tr>
+<tr>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">凌星时长中位误差</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">0.89 小时</td>
+<td style="border:1px solid #d9e4e5;padding:9px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;">0.69 小时</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align:center;margin:27px 0 8px;line-height:0;"><img alt="RSI 盲测与两颗星的光变拟合" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3ERSI%20%E7%9B%B2%E6%B5%8B%E4%B8%8E%E4%B8%A4%E9%A2%97%E6%98%9F%E7%9A%84%E5%85%89%E5%8F%98%E6%8B%9F%E5%90%88%20%28253KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" style="display:block;width:100%;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p>
+<p style="font-size:13px;line-height:1.8;color:#777;text-align:center;margin:8px 0 25px;"><em style="font-style:italic;">图 9　20 颗星、40 次盲测：总体判对 16→25 次，食双星拦截 12→6 次。下方为两颗星的观测与模型曲线。</em></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">真行星留对率从 4/24 升到 19/24，半径比和时长误差也跟着降了下来。比如左图这颗 TOI-5631.01，初版错杀成假阳性，改写后的 Skill 判对了真行星，反推的周期、时长和半径比和 NASA 实测值都差不到 5%；右图的掠食双星 TOI-414.01 也靠陡峭的 V 形斜坡拦住了。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">但也能看到另一面：假阳性拦住的次数从 12/16 掉到了 6/16。初版几乎把所有星都往假阳性里扔，拦得多其实是误杀出来的；新 Skill 为了多救真行星，把“平底且半径未超标就保护”写得太宽，结果放跑了几颗坑底同样很平、但带着次坑的食双星。改经验解决了记录里暴露最多的问题，也顺手带出了新盲区——所以才需要留出盲测星，再回头基于人在反馈回路确认下来最终的 Skill。</p>
+<p style="font-size:15px;line-height:1.9;color:#49676a;margin:16px 0 26px;"><strong style="font-weight:700;color:#1a1a1a;">动手试试</strong>　在 Notebook 最后一节，可以直接检查改写前后的两份完整 Skill，也能自己挑一颗真实恒星设置一组参数运行正演。</p>
+<hr style="border:0;border-top:1px solid #e8eeee;margin:32px 0;">
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">下载与运行</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">配套交互式 Notebook 可在<a href="https://modelscope.cn/gallery/Tashanworld/Sci-nanoGPT" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">他山科学智能社区 · Sci-nanoGPT</a>打开。用 Git 克隆<a href="https://www.modelscope.cn/models/Tashanworld/Sci-nanoGPT-Cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">他山组织的模型仓库</a>即可获取完整代码和离线 TESS 数据。在魔搭免费 CPU（或免费 GPU）Notebook 里，三行命令就能将案例快速跑起来：</p>
+<pre style="box-sizing:border-box;max-width:100%;margin:20px 0 26px;padding:14px 12px;background:#f6f7f7;border:1px solid #e8eeee;border-radius:4px;font-size:12px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;text-align:left;"><code class="language-bash" style="font-family:Menlo,Consolas,'Courier New',monospace;font-size:12px;line-height:1.85;color:#394b50;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;">git clone https://www.modelscope.cn/Tashanworld/Sci-nanoGPT-Cookbook.git Sci-nanoGPT
+cd Sci-nanoGPT &amp;&amp; python -m pip install -e ".[notebook]"
+python -m nanoscigpt.quickstart
+</code></pre>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">欢迎定义属于自己的科学语言——<em style="font-style:italic;">The stars are our words.</em></p></section><section id="resource-links" style="margin:34px 0 0;"><h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">原文与配套资源</h2><p style="font-size:14px;line-height:1.85;margin:0 0 15px;color:#666;"><strong style="font-weight:700;color:#1a1a1a;">手册原文</strong><br><a href="https://modelscope.cn/gallery/Tashanworld/tashan-agent4s-cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">https://modelscope.cn/gallery/Tashanworld/tashan-agent4s-cookbook</a></p><p style="font-size:14px;line-height:1.85;margin:0 0 15px;color:#666;"><strong style="font-weight:700;color:#1a1a1a;">配套 Notebook</strong><br><a href="https://modelscope.cn/gallery/Tashanworld/Sci-nanoGPT" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">https://modelscope.cn/gallery/Tashanworld/Sci-nanoGPT</a></p><p style="font-size:14px;line-height:1.85;margin:0 0 15px;color:#666;"><strong style="font-weight:700;color:#1a1a1a;">开源代码与离线数据</strong><br><a href="https://www.modelscope.cn/models/Tashanworld/Sci-nanoGPT-Cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">https://www.modelscope.cn/models/Tashanworld/Sci-nanoGPT-Cookbook</a></p><p style="font-size:13px;line-height:1.8;color:#888;margin:26px 0 0;">来源｜他山绿皮书·科学智能实战手册（第一章）</p></section><section id="greenbook-contribution"><h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">绿皮书的下一页，<span style="display:inline-block;max-width:100%;white-space:normal;">期待由你来书写</span></h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">绿皮书 V1 只是一个起点。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">从生命科学、材料计算到天文与空间科学，从科学模型、专业工具到科研智能体，还有许多值得分享的方法和有待探索的问题。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">这些知识与经验，散落在不同学科的科学探索者手中。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">我们期待更多具有科学探索精神与开放共享理念的同行者加入，把自己的研究理解、方法与实践经验分享出来，共同丰富这份开放知识资源。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">你可以贡献经过实践验证的方法教程、代码与实验记录，也可以参与现有章节的完善，提出问题、分享结果，或者推荐值得进一步探索的科学方向。</p>
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">如何参与绿皮书共建？</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;"><strong style="font-weight:700;color:#1a1a1a;">方式一：通过 Agent Skill 辅助投稿</strong><br>
+如果你已经有可复现的科研笔记或 Jupyter Notebook，可以使用投稿 Skill，辅助完成内容整理、格式校验和 Pull Request 提交。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;"><code style="display:block;font-family:Menlo,Consolas,'Courier New',monospace;font-size:14px;line-height:1.85;color:#394b50;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;">npx skills add TashanGKD/tashan-agent4s-cookbook</code></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;"><strong style="font-weight:700;color:#1a1a1a;">方式二：直接参与 GitHub 开源项目</strong><br>
+通过 Pull Request 提交新的实战章节，或在 Issues 中提出勘误、问题反馈与选题建议。</p>
+<p style="font-size:14px;line-height:1.85;margin:0 0 19px;color:#666;">GitHub 开源仓库：<br><a href="https://github.com/TashanGKD/tashan-agent4s-cookbook" style="color:#27777c;text-decoration:underline;overflow-wrap:anywhere;word-break:break-all;">https://github.com/TashanGKD/tashan-agent4s-cookbook</a></p>
+<h2 style="font-size:20px;line-height:1.65;color:rgb(111,167,170);font-weight:700;border-left:4px solid rgb(111,167,170);padding-left:12px;margin:38px 0 20px;">与科学探索者同行</h2>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">他山以科学价值为导向，汇聚具有好奇心、科学探索精神与开放共享理念的多学科同行者，致力于促进学科交叉与科学研究，推动青年科研创新。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;">我们希望通过绿皮书，让有价值的科研知识和实践经验持续积累，让更多科学探索者从学习走向实践、从探索走向创新。</p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;"><strong style="font-weight:700;color:#1a1a1a;">他山绿皮书 V1，欢迎阅读、实践，也欢迎一起共建。</strong></p>
+<p style="font-size:17px;line-height:1.9;color:#333;margin:0 0 19px;"><strong style="font-weight:700;color:#1a1a1a;">让知识得以积累与传承，让探索者被看见、彼此成就，让科学探索不断拓展人类认知的边界。</strong></p>
+<p style="text-align:center;font-size:15px;line-height:1.8;color:#333;margin:26px 0 0;">扫码加入他山绿皮书交流群  </p>
+<p style="text-align:center;margin:24px 0 8px;line-height:0;"><img alt="他山绿皮书交流群二维码" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3E%E4%BB%96%E5%B1%B1%E7%BB%BF%E7%9A%AE%E4%B9%A6%E4%BA%A4%E6%B5%81%E7%BE%A4%E4%BA%8C%E7%BB%B4%E7%A0%81%20%28177KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" id="greenbook-group-qr" style="display:block;width:180px;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p></section><section id="tashan-footer" style="margin:40px 0 0;"><hr style="border:0;border-top:1px dashed #b0d4d6;margin:36px 0 28px;"><p style="text-align:center;margin:24px 0 8px;line-height:0;"><img alt="TA SHAN" src="../../../assets/tashan_footer/qrcode_candidate.png" style="display:block;width:80px;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p><p style="text-align:center;font-size:13px;line-height:1.6;color:#888;margin:4px 0 18px;">TA SHAN</p><p style="font-size:15px;line-height:1.9;color:rgb(111,167,170);font-weight:700;margin:0 0 18px;">中国科学院大学他山学科交叉创新协会以“打破学科壁垒，扩宽认知边界”为理念，致力于搭建一个大学生进行跨学科交流的平台，赋能未来领军科技人才成长，自下而上地促进学科交叉融合发展，为科教兴国战略、人才强国战略和创新驱动发展战略的实施贡献力量。</p><p style="text-align:center;font-size:14px;color:#636767;margin:8px 0 2px;">长按下方二维码关注</p><p style="text-align:center;font-size:14px;color:#636767;margin:0 0 12px;">“他山学科交叉”公众号</p><p style="text-align:center;margin:24px 0 8px;line-height:0;"><img alt="他山学科交叉公众号二维码" src="../../../assets/tashan_footer/last.jpg" style="display:block;width:180px;max-width:100%;height:auto;border:0;border-radius:0;margin:0 auto;"></p><p style="font-size:14px;line-height:1.8;color:#636767;margin:20px 0 0;">协会官网 tashan.ac.cn 汇集 AI for Science 系列课程资源、科研 AI 工具及最新活动信息，并正在内测跨学科交流速配平台world.tashan.chat，为研究者提供持续连接与共建的空间。</p></section></section>
+</body></html>

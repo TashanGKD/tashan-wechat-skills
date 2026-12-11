@@ -13,6 +13,18 @@
 
 ---
 
+## [v1.5.0] - 2026-12-12
+
+### Added
+- `skills/wechat-article-writer/references/published_html/`：**53 篇分类历史推送定稿 HTML 参考库** + `INDEX.md`（按「科教与深度长文 / 活动预告与会议通知 / 赛事与招募通知 / 新闻稿与活动回顾 / 产品与社区发布」5 类整理，正文大图替换为保留原 `<img>` 标签与内联样式的轻量 SVG 占位图，尾部 Logo/二维码直链 `assets/tashan_footer/`）。
+- `skills/wechat-article-writer/assets/tashan_footer/footer_template.html`、`gif.gif` 与 `skills/wechat-article-writer/scripts/add_footer.py`：协会通用尾部模板真源、完整素材与一键 base64 注入脚本（默认 `--mode none` 不编造署名，支持 `--signature-line` / `--mode personal|team`）。
+
+### Changed
+- `wechat-article-writer` 与 `document-pipeline` 升级至双入口架构：新增 `mode=wechat_convert`（已有完整 Word/MD 文稿忠实转微信 HTML + 拼接协会通用尾部，不擅自改词或编造署名）与 `mode=article`（撰写/实质改写走 8 阶段流水线，审稿可选）分流。
+- 同步更新 `微信公众号发布手册.md` §4.1 / §6，去掉未随仓发布的旧路径占位，全部指向仓内自包含的尾部模板、脚本与定稿参考库。
+
+---
+
 ## [v1.4.0] - 2026-07-02
 
 ### Added

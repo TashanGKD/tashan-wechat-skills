@@ -1,55 +1,56 @@
 ---
 name: wechat-article-writer
-description: 把已有手稿（word/md/txt）排版并导出为他山公众号微信 HTML——核心用法：加内容摘要、完善引用规范、套排版模板、生成配图、添加底部模板；也支持从零写作与补全。当用户说"把这篇手稿排版成公众号HTML""帮我排版/转HTML/导出HTML""写一篇公众号文章""帮我把这篇写完""补全这篇文章"时使用。审稿（article-proofreading）为可选步骤，非默认。
+description: 为他山学科交叉公众号撰写或改写文章，也将已有 Word、Markdown 等完整文稿按原文忠实转换为可复制到公众号编辑器的 HTML，并拼接协会通用尾部。纯格式转换走 mode=wechat_convert（保留原文措辞与结构，对照历史定稿 HTML 参考库排版并验证）；新写或实质改写走 mode=article（document-pipeline 流水线，审稿 article-proofreading 可选）。
 ---
 
 # 他山学科交叉 公众号文章写作 Skill
+
+已有文稿仅做格式转换时，先按下方 `mode=wechat_convert` 路由；写作风格根、配图生成与可选审稿只在撰写或实质改写时使用。
 
 ## 知识导航表（执行前必须理解的概念根）
 
 | 层级 | 文档 | 需要理解的概念 |
 |---|---|---|
-| **D0 写作根（必读）** | `references/写作习惯与风格手册.md` | **先于一切**：文章风格/语言/标题/结构以写作习惯手册为根；素材由用户或组织材料提供，不凭空创作。（本组织空间不含认知结构，原「认知根」步骤不适用）|
-| **D3 规范参考** | `references/写作习惯与风格手册.md` | 他山文章写作风格：语言/标题/结构/禁用套话 |
-| **D4 运行时数据** | `references/微信公众号发布手册.md` + `assets/tashan_footer/` | 排版规范（§2.8 引用规范/§4.3 底部模板/§5 发布前核查/§6.1 Python vs 直接编辑）+ 底部模板 |
+| **D0 写作根（撰写/改写必读）** | `references/写作习惯与风格手册.md` | **先于一切**：文章风格/语言/标题/结构以写作习惯手册为根；素材由用户或组织材料提供，不凭空创作 |
+| **D3 规范与定稿参考** | `references/published_html/INDEX.md` + `references/写作习惯与风格手册.md` | **53 篇分类历史定稿 HTML 参考库**（科教长文 / 活动预告与会议通知 / 赛事招募 / 新闻稿回顾 / 产品社区发布），动工前按文章类型先读 1–2 篇同类定稿对照结构与样式 |
+| **D4 运行时数据与尾部资产** | `references/微信公众号发布手册.md` + `assets/tashan_footer/` + `scripts/add_footer.py` | 排版规范（§2.8 引用规范 / §4 底部模板 / §5 发布前核查）+ 协会通用尾部模板、Logo/二维码原图与一键注入脚本 |
 
 **核心概念速查**：
-① 风格根先行：每篇文章的风格/结构以写作习惯与风格手册为准，不凭空创作
-② 他山风格 = 学术性洞见 × 可读性 × 有共鸣（不是科普，不是观点贩卖）
-③ 审稿为可选项：默认不强制；用户要求、或成稿后想复核时再触发 article-proofreading
-④ 科教类文章发布前必须执行引用规范检查：正文上标编号与文末参考文献一一对应，图注不得保留内部核对语
+① 纯转换不改词：已有完整文稿转公众号 HTML 走 `mode=wechat_convert`，以原文为真源，不擅自加摘要/改措辞/编造署名
+② 定稿参考先行：按本次文章类型在 `references/published_html/INDEX.md` 中找同类定稿 HTML 对照版式与细节
+③ 通用尾部必齐：所有对外推送均须拼接协会通用尾部（`assets/tashan_footer/` + `scripts/add_footer.py`），包含 TA SHAN Logo、协会简介、公众号二维码与 `tashan.ac.cn` / `world.tashan.chat` 官网文案
+④ 科教类文章发布前必须执行引用规范检查：正文上标编号与文末参考文献一一对应，图注不得保留内部核对语；审稿（`article-proofreading`）为可选项
 
 ## 详细参考资源
 
-- 排版规范：`references/微信公众号发布手册.md`（⚠️ §2.8 引用规范、§4.3 底部模板、§5 发布前核查、§6.1 Python vs 直接编辑）
-- 写作风格：`references/写作习惯与风格手册.md` ← **Step 0 必读**
-- 历史文章样本：``
-- 底部模板资源：`assets/tashan_footer/`
-- 排版核查脚本：团队历史 Windows 工具 `C:/Temp/check_html.py` / `C:/Temp/diff_check.py`（若当前工作区不存在，则按发布手册 §5 手动核查）
+- 排版与尾部规范：`references/微信公众号发布手册.md`（⚠️ §2.8 引用规范、§4 底部模板与色值、§5 发布前核查）
+- 写作风格手册：`references/写作习惯与风格手册.md` ← **撰写/改写必读**
+- **历史定稿 HTML 参考库**：`references/published_html/INDEX.md`（5 大类共 53 篇真实推送定稿 HTML，正文大图已替换为轻量占位图以便直接通读结构，尾部 Logo/二维码链接到 `assets/tashan_footer/`）
+- **协会通用尾部资源**：`assets/tashan_footer/`（含 `footer_template.html`、`qrcode_candidate.png` 山形 Logo、`last.jpg` 公众号二维码、`logo_candidate.png`、`gif.gif`）
+- **尾部一键注入脚本**：`scripts/add_footer.py`（默认 `--mode none` 不编造署名；支持 `--signature-line 角色=姓名` 或 `--mode personal|team`，自动 base64 嵌入 Logo 与二维码）
 
 ---
 
-## ⚡ thin wrapper 转发（优先执行）
+## ⚡ 当前入口：先区分纯转换与写作（优先执行）
 
-> 本 Skill 已升级为 document-pipeline 的入口。触发后立即转发，不独立执行原有 Step 1-8。
+> 本 Skill 是 `document-pipeline` 的公众号入口。以下双入口路由优先于后文保留的历史 Step 0-8，避免把纯格式转换误判为补写文章。
 
+```text
+已有完整文稿（Word / Markdown / HTML / 粘贴全文）
+  + 「转成公众号 HTML / 排版 / 套他山格式 / 加协会尾部 / 可直接复制粘贴」
+  → target_format = html, mode = wechat_convert
+  → 转发到 ../document-pipeline/SKILL.md 的「现成文稿转换（mode=wechat_convert）」路径：
+      1. 对照 references/published_html/INDEX.md 选择同类定稿 HTML 参考版式
+      2. 忠实保留原文措辞、结构、图片与图注，只做必要内联样式整理
+      3. 使用 assets/tashan_footer/ 与 scripts/add_footer.py 拼接协会通用尾部
+      4. 逐项核对文字、时间、单位、图片与移动端宽度
+
+要求撰写、补写、改写、配图或审核内容
+  → target_format = html, mode = article
+  → 转发到 ../document-pipeline/SKILL.md 从对应 Stage 入场执行（审稿 article-proofreading 可选）
 ```
-触发后立即执行：
-  设置 target_format = html
-  设置 mode = article
-  转发到 document-pipeline（加载其 SKILL.md，从 Stage 0 开始执行）
-  
-  说明：所有写作逻辑已迁移到 document-pipeline，包括：
-    - 写作风格手册读取（document-pipeline Stage 1）
-    - 配图生成（document-pipeline Stage 5）
-    - HTML 转换（document-pipeline Stage 8A）
-    - 审稿（document-pipeline Stage 7）
-  
-  本文件中 Step 0-8 保留为历史参考，不再执行。
 
-⚙️ 文章发布后（收尾步骤）：
-  若过程中沉淀了可复用的写作/排版经验，追加到本 skill 的 references/ 对应手册；否则静默完成。
-```
+纯转换交付的是本地 HTML，不等于已写入公众号草稿箱或已经发布。只有用户明确要求操作公众号时，才执行相应在线操作，并以微信保存后的结果验收。
 
 ---
 

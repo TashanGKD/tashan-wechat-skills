@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从LLM到Agent：记忆与工具｜他山学科交叉科教</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 17px; line-height: 1.9; color: #333; max-width: 677px; margin: 0 auto; padding: 20px; background: #fff;">
+<article>
+  <p style="color: rgb(111,167,170); font-size: 14px; letter-spacing: 0.8px; margin: 0 0 10px;">他山学科交叉科教</p>
+  <h1 style="font-size: 28px; line-height: 1.35; color: #111; margin: 0 0 12px; font-weight: 800;">从LLM到Agent：记忆与工具</h1>
+  <p style="font-size: 14px; color: #777; line-height: 1.8; margin: 0 0 20px;">文字 | 胡梓贤 &nbsp;&nbsp; 排版 | 他山AI分身系统</p>
+  <section style="background: #f8fbfb; border-left: 4px solid rgb(111,167,170); padding: 14px 16px; margin: 24px 0 28px;">
+<p style="font-size: 15px; color: rgb(111,167,170); font-weight: 700; margin: 0 0 8px;">内容摘要</p>
+<p style="font-size: 15px; line-height: 1.8; color: #444; margin: 6px 0;">1、Agent 不是模型本身，而是围绕大语言模型搭建的任务执行系统。</p>
+<p style="font-size: 15px; line-height: 1.8; color: #444; margin: 6px 0;">2、所谓“记忆”，本质上是把历史信息重新组织进当前上下文。</p>
+<p style="font-size: 15px; line-height: 1.8; color: #444; margin: 6px 0;">3、工具调用和循环机制，让模型能在多步任务中查、做、再回答。</p>
+<p style="font-size: 14px; color: #777; margin: 10px 0 0;">全文约 1465 字，阅读时间约 3 分钟。</p>
+</section>
+  <p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">很多人第一次接触 agent，会觉得它像是一种比聊天机器人更高级的 AI。准确地说，agent 不是模型，而是围绕大语言模型搭建的一套任务执行系统<sup style="font-size: 12px; line-height: 0; vertical-align: super; color: rgb(111,167,170);">[1]</sup>。它不仅能回答问题，还能保存状态、调用工具，并在多步过程中持续推进任务，直到任务完成。</p><p style="font-size: 28px; font-weight: 700; color: rgb(111,167,170); margin: 40px 0 4px; line-height: 1;">01</p>
+<h2 style="font-size: 20px; font-weight: bold; color: #1a1a1a; margin: 0 0 16px; padding-left: 12px; border-left: 4px solid rgb(111,167,170); line-height: 1.6;">记忆：让 LLM &quot;记住&quot;对话</h2><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">从最底层看，LLM 本质是一个函数，根据输入进行输出，并不像人一样有记忆，每一次文本生成请求本身是独立的。但是当我们在网页上和模型对话的时候，模型似乎记住了之前的聊天内容，那么模型是如何实现“记忆”的呢。答案就是每次发送给大模型消息的时候，并不是只发送当前的问题，而是有一个外部程序在管理对话：它会把历史信息保存下来，并在下一轮再次提供给模型。这个外部系统通常被称为agent。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">这就引出了“上下文”这个概念。所谓上下文，就是这一次真正送进模型的全部信息：比如系统说明、用户问题、历史对话、检索到的资料，以及工具返回的结果。所谓“记忆”，本质上就是系统在需要的时候，把过去的重要信息重新放回当前上下文。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">举个例子：你先把一份会议记录交给系统，让它总结内容；之后你再问“请问会议时间是什么”。你这次提出的问题会被agent 整理起来和前面的历史对话一并交给 LLM，再让 LLM 生成答案。正因为有agent 将历史信息整理发送给模型，模型就表现得像“记住了”会议记录。</p><p style="text-align:center; margin: 24px 0 8px;">
+  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3EAgent%20%E8%AE%B0%E5%BF%86%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E7%A4%BA%E6%84%8F%E5%9B%BE%20%281942KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" alt="Agent 记忆与上下文示意图" style="max-width: 100%; border-radius: 8px; height: auto; display: block; margin: 0 auto;">
+</p><p style="font-size: 14px; color: #777; line-height: 1.75; margin: 8px 0 26px; text-align: center;"><em>图 1：Agent 通过上下文管理，把历史信息重新放入当前问题，让模型表现出“记忆”。</em></p><p style="font-size: 28px; font-weight: 700; color: rgb(111,167,170); margin: 40px 0 4px; line-height: 1;">02</p>
+<h2 style="font-size: 20px; font-weight: bold; color: #1a1a1a; margin: 0 0 16px; padding-left: 12px; border-left: 4px solid rgb(111,167,170); line-height: 1.6;">工具：让 LLM 感知和操作外界</h2><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">只有记忆还不够，因为模型本身并不能直接接触外部世界。它不知道实时天气，也不能自己去发邮件、查数据库或搜索网页。因此如果你向大模型提问，今天上海的天气，大模型大概率会回复，“抱歉，我无法获得实时天气信息”。要让它获得这些能力，需要给它接上“工具”。工具可以理解成系统额外挂给模型的外部能力：查询天气、检索文档、搜索网页、执行代码，甚至操作其他服务。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">工具的使用过程通常是这样的：系统先把可用工具及其参数格式告诉模型；模型判断是否需要调用工具；如果需要，它会输出一个工具调用请求；然后由外部程序真正执行这个工具，再把执行结果返回给模型；最后模型根据结果生成对用户的回答。也就是说，真正动手调用工具的是外部系统，模型负责的是“决定何时调用、调用什么、传什么参数”。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">下面图片详细展示了，当用户咨询天气时，信息流动的全过程。这里涉及到四个主题，用户，agent，大模型和工具。用户发出问题，上海的天气。Agent收到问题后，将当前所有的工具，包括天气查询工具，计算器工具以及问题打包发送给LLM。LLM收到Agent传来的信息，告诉Agent需要调用天气查询工具，然后Agent将查询结果以及之前的历史信息一并送给LLM，然后LLM返回问题答案，如此答案才通过Agent返回给用户。</p><p style="text-align:center; margin: 24px 0 8px;">
+  <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22640%22%20height%3D%22120%22%20viewBox%3D%220%200%20640%20120%22%3E%3Crect%20width%3D%22640%22%20height%3D%22120%22%20fill%3D%22%23f3f7f7%22%20stroke%3D%22%23b0d4d6%22%20stroke-dasharray%3D%226%2C4%22%20rx%3D%226%22/%3E%3Ctext%20x%3D%22320%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%235b7a7c%22%3EAgent%20%E8%B0%83%E7%94%A8%E5%B7%A5%E5%85%B7%E7%9A%84%E4%BF%A1%E6%81%AF%E6%B5%81%E7%A4%BA%E6%84%8F%E5%9B%BE%20%281630KB%20%E5%8E%9F%E5%9B%BE%E5%B7%B2%E7%9C%81%E7%95%A5%29%3C/text%3E%3C/svg%3E" alt="Agent 调用工具的信息流示意图" style="max-width: 100%; border-radius: 8px; height: auto; display: block; margin: 0 auto;">
+</p><p style="font-size: 14px; color: #777; line-height: 1.75; margin: 8px 0 26px; text-align: center;"><em>图 2：用户、Agent、大模型与天气查询工具之间的信息流动。</em></p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">本案例中只使用了查询天气的工具；如果包含多个工具，或者任务更复杂，这一过程会反复发生：系统会基于当前上下文生成下一步动作（例如调用工具），执行后再将结果加入上下文，继续生成后续步骤。这种迭代过程，就是 agent 的循环。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">由此就组成了最简单的agent 系统，包括LLM，记忆，工具，循环，让模型不只是“说”，还能够在多步任务中“查、做、再回答”。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">再往后发展，人们又提出了不少增强 agent 能力的技术。比如，上下文管理用来解决对话太长、信息太杂的问题；RAG 让系统可以先从外部知识库中检索资料，再交给模型生成答案；ReAct 让模型以推理与行动交替的方式推进任务；MCP 则提供了一种把 AI 应用标准化连接到外部工具和数据源的方法。</p><p style="font-size: 17px; line-height: 1.9; color: #333; margin: 16px 0; text-align: justify;">通过这些技术，agent 被进一步完备，从而能够完成更加复杂的任务，进行更加长时间的自主运行。</p>
+  <h2 style="font-size: 20px; font-weight: bold; color: #1a1a1a; margin: 40px 0 16px; padding-left: 12px; border-left: 4px solid rgb(111,167,170); line-height: 1.6;">参考资料</h2>
+<ol style="font-size: 14px; color: #555; line-height: 1.75; padding-left: 22px; margin: 12px 0 32px;">
+  <li style="margin: 8px 0; word-break: break-word;">Bilibili. 从 LLM 到 Agent Skill，一期视频带你打通底层逻辑！ https://www.bilibili.com/video/BV1E7wtzaEdq/</li>
+</ol>
+  
+<section style="margin: 48px 0 0; padding-top: 28px; border-top: 1px solid #b0d4d6; text-align: center;">
+  <p style="font-size: 14px; color: #666; line-height: 1.8; margin: 0 0 4px;"><span style="color: rgb(111,167,170);">出品</span>&nbsp;|&nbsp;他山学科交叉</p>
+  <p style="font-size: 14px; color: #666; line-height: 1.8; margin: 0 0 4px;"><span style="color: rgb(111,167,170);">文字</span>&nbsp;|&nbsp;胡梓贤</p>
+  <p style="font-size: 14px; color: #666; line-height: 1.8; margin: 0 0 4px;"><span style="color: rgb(111,167,170);">编辑</span>&nbsp;|&nbsp;他山AI分身系统</p>
+  <p style="font-size: 14px; color: #666; line-height: 1.8; margin: 0 0 20px;"><span style="color: rgb(111,167,170);">排版</span>&nbsp;|&nbsp;他山AI分身系统</p>
+  <img src="../../../assets/tashan_footer/qrcode_candidate.png" alt="TA SHAN" style="width: 180px; height: auto; margin: 8px auto 16px; display: block;">
+  <p style="font-size: 15px; color: rgb(111,167,170); line-height: 1.9; margin: 0 0 16px; text-align: justify; font-weight: 600;">中国科学院大学他山学科交叉创新协会以“打破学科壁垒，扩宽认知边界”为理念，致力于搭建一个大学生进行跨学科交流的平台，赋能未来领军科技人才成长，自下而上地促进学科交叉融合发展。</p>
+  <p style="font-size: 14px; color: #636767; line-height: 1.8; margin: 18px 0 6px;">长按下方二维码关注</p>
+  <p style="font-size: 14px; color: #636767; line-height: 1.8; margin: 0 0 10px;">“他山学科交叉”公众号 ▼</p>
+  <img src="../../../assets/tashan_footer/last.jpg" alt="他山学科交叉二维码" style="width: 180px; height: auto; margin: 0 auto 20px; display: block;">
+  <p style="font-size: 13px; color: #636767; line-height: 1.8; margin: 0; text-align: justify;">协会官网 tashan.ac.cn 汇集 AI for Science 系列课程资源、科研 AI 工具及最新活动信息，并正在内测跨学科交流速配平台world.tashan.chat，为研究者提供持续连接与共建的空间。</p>
+</section>
+</article>
+</body>
+</html>
