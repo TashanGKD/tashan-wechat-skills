@@ -65,14 +65,48 @@
 | **team-collab** | [`skills/team-collab`](skills/team-collab/SKILL.md) | 通用团队异步协作 + 记忆层（「文件即消息」发帖/决策留痕、工作日志、会话归档/对话树）；也是记忆召回的**引擎 + 数据**（建对话树/向量库、`scripts/` 里的检索脚本）；**仓库无关**，可落地任意 git 项目 |
 | **recall-memory** | [`skills/recall-memory`](skills/recall-memory/SKILL.md) | 记忆召回的**触发壳**：让 AI 在「上次那个脚本/网页/决定在哪个会话」时主动语义召回过去对话、并教它发散式读法；自己不带脚本，是 team-collab 检索引擎的一层薄前端 |
 
-**调用链**
+**调用链与完整工作流（v1.7.0）**
 
+```mermaid
+flowchart TD
+    IN["用户输入：Word / MD / HTML / 公众号链接 / 写作主题"] --> ROUTE["wechat-article-writer 双入口路由"]
+
+    ROUTE -->|"已有完整文稿，只转排版/发推送"| MODE_A["模式 A：mode=wechat_convert（忠实转换快通道）"]
+    ROUTE -->|"新写 / 改写 / 补全 / 深度长文"| MODE_B["模式 B：mode=article → document-pipeline"]
+
+    MODE_A --> A1["1. 忠实提取原文与原图（不改词 / 不编造署名）"]
+    A1 --> A2["2. 对照 52 篇分类定稿 HTML 参考库选版式\n（科教长文 / 活动通知 / 赛事招募 / 新闻稿 / 产品发布）"]
+    A2 --> A3["3. 生成微信纯内联样式 HTML\n（他山蓝绿 rgb(111,167,170) + 表格/卡片 + 避开兼容坑）"]
+
+    MODE_B --> B1["Stage 0–1：入场检测 + 读风格手册 + 调研起草\n（支持任意阶段切入 / 半成品补全）"]
+    B1 --> B2["Stage 2–3：逻辑结构审核 → 事实真实性核对"]
+    B2 --> B3["Stage 4–6（可选）：ai-image-generator 多视角配图规划与生图"]
+    B3 --> B4["Stage 7（可选）：article-proofreading 五轮审稿 + 意见追踪"]
+    B4 --> B5["Stage 7.3：引用规范核查（正文上标与文末参考文献一一对应）"]
+
+    A3 --> FOOTER["4. 一键注入协会通用尾部（scripts/add_footer.py）\nTA SHAN Logo + 协会简介 + 公众号二维码 + tashan.ac.cn / world.tashan.chat"]
+    B5 --> FOOTER
+
+    FOOTER --> PREVIEW["5. 生成在线预览页与一键复制包（scripts/build_preview.py）\n手机 375px / 微信 677px 切换 + 自动拆图转 HTTPS + 单文件 HTML 下载\n支持 --serve 本地预览 / --publish 推公网 HTTPS 预览站（noindex）"]
+
+    PREVIEW -->|"仅需本地/网页交付"| OUT_LOCAL["交付：在线预览链接 + 单文件 Base64 HTML"]
+    PREVIEW -->|"需要直接操作公众号后台"| MP1["6. 自动打开微信公众平台（mp.weixin.qq.com）\n核对目标账号（若需扫码登录，裁剪二维码发至协作群）"]
+    MP1 --> MP2["7. 自动新建图文并填齐全部元信息\n标题 + 作者（不编造）+ 封面图（2.35:1 裁剪）+ 摘要 + 原文链接"]
+    MP2 --> MP3["8. 原生剪贴板无损粘贴正文\n清空残留写纯 public.html → Cmd+V，核验图片转存 mmbiz.qpic.cn"]
+    MP3 --> MP4["9. 保存草稿 → 打开微信官方「预览」\n（不点微信一键排版，裁剪官方预览二维码发至协作群手机实测）"]
+    MP4 -->|"确认无误，授权发表"| MP5["10. 点「发表」推进至最终群发扫码验证并暂停\n验证二维码发至协作群，由管理员亲自扫码发出"]
 ```
-wechat-article-writer（入口：手稿→排版）
-   └─转发→ document-pipeline（引擎）
-              ├─（可选）article-proofreading（审稿）
-              └─ ai-image-generator（配图）← article-image-angles / article-image-styles 增强
-```
+
+**核心功能一览**
+
+| 模块 | 核心功能 | 对应路径 / 能力 |
+|---|---|---|
+| **双模式内容生产** | 已有文稿忠实排版（不改词、不编造署名）vs 从零撰写、逻辑/事实核查、可选配图与五轮审稿 | `skills/wechat-article-writer` + `skills/document-pipeline` |
+| **定稿风格参考库** | 5 大类共 **52 篇**他山真实推送定稿 HTML，按文章类型直接复用版式与样式 | `skills/wechat-article-writer/references/published_html/INDEX.md` |
+| **协会通用尾部** | 一键 base64 嵌入 TA SHAN Logo、协会简介、公众号二维码与官网文案，幂等替换、不编造署名 | `assets/tashan_footer/` + `scripts/add_footer.py` |
+| **在线预览与多图拆离** | 手机/宽屏双视图 +「一键复制正文」+ 自动拆出 HTTPS 独立图（解决多图粘贴失败）+ 防收录静态预览 | `scripts/build_preview.py`（支持 `--serve` / `--publish` / Pages） |
+| **公众号后台自动编排** | 自动填标题/封面图（2.35:1 裁剪）/摘要/原文链接、原生剪贴板无损粘贴富文本、核验图片转存与草稿保存 | `wechat-article-writer` 浏览器闭环 SOP |
+| **扫码协作约定** | 登录、微信官方预览、最终群发验证等所有扫码环节，优先裁剪清晰二维码推送至团队协作群由负责人扫码确认 | `wechat-article-writer` + 团队微信协作工具 |
 
 **上游**：`wechat-article-crawler` 抓取/归档公众号文章（含他山自有存档），为写作提供样本与语料。
 
