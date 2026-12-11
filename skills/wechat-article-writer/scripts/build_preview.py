@@ -418,14 +418,34 @@ def publish_via_rsync(out_dir: Path, slug: str) -> str:
         )
 
     remote_target = f"{remote_root}/{slug}"
-    subprocess.run(
-        ["ssh", ssh_host, "mkdir", "-p", "--", remote_target],
-        check=True,
-    )
-    subprocess.run(
-        ["rsync", "-az", "--delete", f"{out_dir}/", f"{ssh_host}:{remote_target}/"],
-        check=True,
-    )
+    if shutil.which("rsync"):
+        check_remote = subprocess.run(
+            ["ssh", ssh_host, "command -v rsync >/dev/null 2>&1"],
+            capture_output=True,
+        )
+        if check_remote.returncode == 0:
+            subprocess.run(["ssh", ssh_host, "mkdir", "-p", "--", remote_target], check=True)
+            subprocess.run(
+                ["rsync", "-az", "--delete", f"{out_dir}/", f"{ssh_host}:{remote_target}/"],
+                check=True,
+            )
+            return f"{base_url}/{slug}/"
+
+    # Fallback: tar-over-SSH (works even when remote host has no rsync installed)
+    tar_proc = subprocess.Popen(["tar", "-C", str(out_dir), "-czf", "-", "."], stdout=subprocess.PIPE)
+    try:
+        subprocess.run(
+            [
+                "ssh", ssh_host,
+                f"rm -rf -- '{remote_target}' && mkdir -p -- '{remote_target}' && tar -C '{remote_target}' -xzf -",
+            ],
+            stdin=tar_proc.stdout,
+            check=True,
+        )
+    finally:
+        if tar_proc.stdout:
+            tar_proc.stdout.close()
+        tar_proc.wait()
     return f"{base_url}/{slug}/"
 
 
@@ -489,6 +509,7 @@ def main() -> int:
     )
     index_path = out_dir / "index.html"
     index_path.write_text(final_html, encoding="utf-8")
+    shutil.copy2(src, out_dir / "article-selfcontained.html")
 
     print(f"OK: built preview bundle at {out_dir}")
     print(f"    index.html : {index_path} ({article_kb:.1f} KB article body)")

@@ -13,6 +13,16 @@
 
 ---
 
+## [v1.7.0] - 2026-12-12
+
+### Added
+- `skills/wechat-article-writer/SKILL.md` 新增「自动进微信公众号后台排版、官方预览与扫码协作」完整闭环规范：涵盖登录、填齐标题/封面图（2.35:1 裁剪）/摘要/原文链接、macOS 原生 `NSPasteboard` 清空后写 `public.html` 粘贴进 ProseMirror 并核验 `mmbiz.qpic.cn` 图片转存、保存草稿、打开官方预览二维码、以及所有扫码验证环节优先推送协作群聊的约定。
+
+### Changed
+- `scripts/build_preview.py` 增强：`--publish` 自动在远端无 `rsync` 时回退 `tar`-over-SSH；预览包同时附带 `article-selfcontained.html` 供单文件下载。
+
+---
+
 ## [v1.6.0] - 2026-12-12
 
 ### Added
