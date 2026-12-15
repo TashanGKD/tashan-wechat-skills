@@ -461,7 +461,28 @@ def serve_local(out_dir: Path, port: int) -> None:
         server.server_close()
 
 
+def _load_private_env() -> None:
+    """Auto-load KEY=VALUE from ~/.config/tashan-secretary.env without overwriting existing env vars."""
+    env_path = Path("~/.config/tashan-secretary.env").expanduser()
+    if not env_path.is_file():
+        return
+    for line in env_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("export "):
+            s = s[7:].strip()
+        if "=" not in s:
+            continue
+        k, v = s.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip("'").strip('"')
+        if k and k not in os.environ:
+            os.environ[k] = v
+
+
 def main() -> int:
+    _load_private_env()
     args = parse_args()
     src = Path(args.html_path).resolve()
     if not src.is_file():
@@ -473,7 +494,7 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     images_dir = out_dir / "images"
 
-    base_url = args.base_url.rstrip("/")
+    base_url = (args.base_url or (os.environ.get("WECHAT_PREVIEW_BASE_URL", "") if args.publish else "")).rstrip("/")
     if base_url and not base_url.startswith(("https://", "http://")):
         raise SystemExit(f"ERROR: --base-url must start with https:// or http://, got: {base_url}")
     public_prefix = f"{base_url}/{slug}/" if base_url else ""
