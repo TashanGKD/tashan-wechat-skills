@@ -51,19 +51,33 @@ description: 为他山学科交叉公众号撰写或改写文章，也将已有 
   → 转发到 ../document-pipeline/SKILL.md 从对应 Stage 入场执行（审稿 article-proofreading 可选）
 ```
 
-纯转换交付的是本地 HTML，不等于已写入公众号草稿箱或已经发布。只有用户明确要求操作公众号时，才执行相应在线操作，并以微信保存后的结果验收。
+**默认交付终点 = 微信草稿 + 官方预览（Stage 1 → Stage 2 → Stage 3 → Stage 4）**：只要用户要求「编辑/排版一个公众号推送」（且未明确只要本地 HTML），不要停在发裸 `.html` 文件，应一路推进到 **Stage 2（`scripts/build_preview.py --publish` 推公网预览）→ Stage 3（进公众号后台建草稿）→ Stage 4（发草稿验收截图 + 官方预览二维码）**，在 Stage 5「发表」前暂停。
 
-### 自动进微信公众号后台排版、官方预览与扫码协作（对应 `workflows/PIPELINE.md` Stage 3–6）
+### 自动进微信公众号后台建草稿、官方预览与扫码协作（对应 `workflows/PIPELINE.md` Stage 3–6）
 
-完整 6 阶段解耦契约（任意阶段可独立切入或全链路串联）见仓库根目录 [`workflows/PIPELINE.md`](../../workflows/PIPELINE.md)。当用户要求操作微信公众号后台时，严格按以下闭环执行：
+完整 6 阶段解耦契约（任意阶段可独立切入或全链路串联）见仓库根目录 [`workflows/PIPELINE.md`](../../workflows/PIPELINE.md)。本 Skill 自带跨平台自动化脚本 **`scripts/mp_draft.py`**（Playwright + 持久化登录态，支持无头 Linux/AUP 与 macOS，与具体数字员工解耦）：
 
+```bash
+# 1. 检查登录态 / 截取登录二维码并等待管理员扫码（返回 JSON：logged_in 或 login_required + qr_path）
+python3 scripts/mp_draft.py login --qr-out /tmp/mp_login_qr.png --wait-sec 180
+
+# 2. 从在线预览链接（或本地 HTML）自动建草稿 + 校验全图转存 + 截验收图 + 触发官方预览（绝不点发表）
+python3 scripts/mp_draft.py draft \
+  --source https://preview.tashan.ac.cn/wechat/<slug>/ \
+  --title "<标题>" \
+  --out-dir /tmp/mp_draft_out \
+  --login-qr-out /tmp/mp_login_qr.png \
+  --wait-login-sec 0
+```
+
+执行规范：
 1. **Stage 3｜登录、建草稿与核验**：
-   - 浏览器打开 `https://mp.weixin.qq.com/` 确认目标账号（默认「他山学科交叉」）；若登录过期，截清晰登录二维码按投递通道发给管理员扫码（不绕过登录）。
-   - 新建图文，填齐**标题**、**作者**（原文无则留空）、**摘要**、**原文链接**（如有）；从在线预览页点击「一键复制正文」无损粘贴至正文区（**绝不点微信「一键排版」**，并**删除正文顶部重复标题块**）。
+   - 无头环境优先调用 `scripts/mp_draft.py`（有内置浏览器也可直接操作 `https://mp.weixin.qq.com/`）；若返回 `login_required`，将 `qr_path` 通过当前环境可用的投递通道发给管理员扫码（不绕过登录），扫码后自动继续。
+   - 新建图文，填齐**标题**、**作者**（原文无则留空）、**摘要**、**原文链接**（如有）；从在线预览页无损粘贴正文（**绝不点微信「一键排版」**，并**删除正文顶部重复标题块**）。
    - 核验全文图片（含尾部 Logo 与二维码）均成功转存至微信图床 `mmbiz.qpic.cn`（0 裂图）；选好**封面图**并完成 `2.35:1` 与 `1:1` 裁剪；点击 **「保存为草稿」** 确认底部显示「已保存」。
 2. **Stage 4｜草稿验收与官方手机预览（⚠️ 必须与 Stage 3 连贯执行，不可漏步）**：
-   - **① 发草稿验收截图**：保存草稿后立即截取包含账号、封面、保存记录与正文字数的验收图并投递；
-   - **② 发官方手机扫码预览图**：紧接着点击底部 **「预览」** 按钮，将弹出的 **「使用微信扫码预览」** 官方二维码截屏并投递，供管理员/团队在微信里实测渲染效果并转发审阅。
+   - **① 发草稿验收截图**（`draft_acceptance.png`）：保存草稿后立即投递；
+   - **② 发官方手机扫码预览图**（`official_preview_qr.png`）：紧接着点击底部 **「预览」** 按钮，将官方预览弹窗/二维码投递到群聊或对话，供管理员/团队在手机微信里实测渲染效果。
 3. **Stage 5｜正式发表（仅明确授权后触发）**：
    - 审阅无误并获明确发表指令后，点击「发表」推进至最终群发扫码验证弹窗即暂停，投递验证二维码由管理员亲自扫码发出。
 4. **Stage 6｜社群批量转发（可选插件）**：
