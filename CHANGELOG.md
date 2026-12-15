@@ -13,6 +13,18 @@
 
 ---
 
+## [v1.8.0] - 2026-12-15
+
+### Added
+- 新增仓库级解耦工作流契约 [`workflows/PIPELINE.md`](workflows/PIPELINE.md)，将公众号推文全流程正式拆解为 **6 个高内聚、低耦合的独立阶段（Stage 1 – Stage 6）**，每阶段明确定义输入、执行动作、输出物与强制验收标准，支持任意 AI 独立切入任一阶段或一键跑通闭环。
+- 正式收录高清工作流架构图 [`docs/assets/wechat_skill_workflow.png`](docs/assets/wechat_skill_workflow.png) 及其 HTML 源码，并直接嵌入 `README.md`。
+
+### Changed
+- **Stage 3 → Stage 4 强制连贯双图交付**：在 `workflows/PIPELINE.md` 与 `skills/wechat-article-writer/SKILL.md` 中固化规则——保存公众号草稿后必须紧接着投递「① 草稿保存验收截图 + ② 微信官方手机扫码预览二维码」，杜绝遗漏官方预览环节。
+- **投递通道两级解耦**：扫码与验收截图投递不再强绑定单机脚本——已接入微信小号协作工具（如 `tashan-ai-secretary`）时优先自动发至协作群，未接入时自动降级为直接在当前 AI 对话窗呈现。
+
+---
+
 ## [v1.7.0] - 2026-12-12
 
 ### Added

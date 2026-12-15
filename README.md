@@ -65,36 +65,31 @@
 | **team-collab** | [`skills/team-collab`](skills/team-collab/SKILL.md) | 通用团队异步协作 + 记忆层（「文件即消息」发帖/决策留痕、工作日志、会话归档/对话树）；也是记忆召回的**引擎 + 数据**（建对话树/向量库、`scripts/` 里的检索脚本）；**仓库无关**，可落地任意 git 项目 |
 | **recall-memory** | [`skills/recall-memory`](skills/recall-memory/SKILL.md) | 记忆召回的**触发壳**：让 AI 在「上次那个脚本/网页/决定在哪个会话」时主动语义召回过去对话、并教它发散式读法；自己不带脚本，是 team-collab 检索引擎的一层薄前端 |
 
-**调用链与完整工作流（v1.7.0）**
+**调用链与 6 阶段解耦工作流（v1.8.0）**
+
+> 完整阶段契约（每步输入/输出/强制验收标准 + 两级解耦投递通道）见 **[`workflows/PIPELINE.md`](workflows/PIPELINE.md)**。任意 AI 既可一键串联跑完全流程，也可按需仅单独调用任一 Stage（如仅排版 / 仅公网预览 / 仅建草稿 / 仅发官方预览码）。
+
+<p align="center">
+  <img src="docs/assets/wechat_skill_workflow.png" alt="他山公众号编辑排版与发布 Skill 完整工作流 v1.8.0" width="900" />
+</p>
 
 ```mermaid
 flowchart TD
-    IN["用户输入：Word / MD / HTML / 公众号链接 / 写作主题"] --> ROUTE["wechat-article-writer 双入口路由"]
+    IN["用户输入：Word / MD / HTML / 公众号链接 / 写作主题"] --> ROUTE["wechat-article-writer v1.8.0 双入口路由"]
 
-    ROUTE -->|"已有完整文稿，只转排版/发推送"| MODE_A["模式 A：mode=wechat_convert（忠实转换快通道）"]
-    ROUTE -->|"新写 / 改写 / 补全 / 深度长文"| MODE_B["模式 B：mode=article → document-pipeline"]
+    ROUTE -->|"已有完整文稿，只转排版/发推送"| MODE_A["Stage 1（模式 A）：mode=wechat_convert（忠实转换快通道）"]
+    ROUTE -->|"新写 / 改写 / 补全 / 深度长文"| MODE_B["Stage 1（模式 B）：mode=article → document-pipeline"]
 
-    MODE_A --> A1["1. 忠实提取原文与原图（不改词 / 不编造署名）"]
-    A1 --> A2["2. 对照 52 篇分类定稿 HTML 参考库选版式\n（科教长文 / 活动通知 / 赛事招募 / 新闻稿 / 产品发布）"]
-    A2 --> A3["3. 生成微信纯内联样式 HTML\n（他山蓝绿 rgb(111,167,170) + 表格/卡片 + 避开兼容坑）"]
+    MODE_A --> A3["提取原文与原图 → 对照 52 篇参考库 → 生成微信纯内联 HTML + add_footer.py 注入协会通用尾部"]
+    MODE_B --> B5["调研起草 → 逻辑/事实核对 → 可选配图/审稿 → 引用核查 → add_footer.py 注入协会通用尾部"]
 
-    MODE_B --> B1["Stage 0–1：入场检测 + 读风格手册 + 调研起草\n（支持任意阶段切入 / 半成品补全）"]
-    B1 --> B2["Stage 2–3：逻辑结构审核 → 事实真实性核对"]
-    B2 --> B3["Stage 4–6（可选）：ai-image-generator 多视角配图规划与生图"]
-    B3 --> B4["Stage 7（可选）：article-proofreading 五轮审稿 + 意见追踪"]
-    B4 --> B5["Stage 7.3：引用规范核查（正文上标与文末参考文献一一对应）"]
-
-    A3 --> FOOTER["4. 一键注入协会通用尾部（scripts/add_footer.py）\nTA SHAN Logo + 协会简介 + 公众号二维码 + tashan.ac.cn / world.tashan.chat"]
-    B5 --> FOOTER
-
-    FOOTER --> PREVIEW["5. 生成在线预览页与一键复制包（scripts/build_preview.py）\n手机 375px / 微信 677px 切换 + 自动拆图转 HTTPS + 单文件 HTML 下载\n支持 --serve 本地预览 / --publish 推公网 HTTPS 预览站（noindex）"]
+    A3 --> PREVIEW["Stage 2：公网在线预览与一键复制（scripts/build_preview.py）\n手机 375px / 微信 677px 切换 + 自动拆图转 HTTPS + 单文件下载"]
+    B5 --> PREVIEW
 
     PREVIEW -->|"仅需本地/网页交付"| OUT_LOCAL["交付：在线预览链接 + 单文件 Base64 HTML"]
-    PREVIEW -->|"需要直接操作公众号后台"| MP1["6. 自动打开微信公众平台（mp.weixin.qq.com）\n核对目标账号（若需扫码登录，裁剪二维码发至协作群）"]
-    MP1 --> MP2["7. 自动新建图文并填齐全部元信息\n标题 + 作者（不编造）+ 封面图（2.35:1 裁剪）+ 摘要 + 原文链接"]
-    MP2 --> MP3["8. 原生剪贴板无损粘贴正文\n清空残留写纯 public.html → Cmd+V，核验图片转存 mmbiz.qpic.cn"]
-    MP3 --> MP4["9. 保存草稿 → 打开微信官方「预览」\n（不点微信一键排版，裁剪官方预览二维码发至协作群手机实测）"]
-    MP4 -->|"确认无误，授权发表"| MP5["10. 点「发表」推进至最终群发扫码验证并暂停\n验证二维码发至协作群，由管理员亲自扫码发出"]
+    PREVIEW -->|"需要直接操作公众号后台"| MP1["Stage 3：公众号后台登录与建草稿（mp.weixin.qq.com）\n核对账号 → 填全元信息 → 无损粘贴正文去重标题 → 核验全图转存 mmbiz.qpic.cn → 选封面裁剪 → 保存草稿"]
+    MP1 --> MP2["Stage 4：草稿验收与官方手机预览（⚠️ 与 Stage 3 强制连贯）\n① 发草稿保存验收截图；② 立刻点「预览」发官方「使用微信扫码预览」二维码"]
+    MP2 -->|"确认无误，明确授权发表"| MP3["Stage 5–6：授权后正式发表 →（可选）社群批量转发\n点「发表」投递管理员验证二维码；发布后可插拔对接 tashan-ai-secretary 批量转发"]
 ```
 
 **核心功能一览**

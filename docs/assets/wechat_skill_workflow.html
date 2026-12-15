@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #ffffff;
+    font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #243038;
+    width: 1120px;
+    padding: 36px 40px 44px;
+  }
+  .header { text-align: center; margin-bottom: 24px; }
+  .header h1 { font-size: 24px; font-weight: 700; color: #1b2a30; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .header p { font-size: 13px; color: #63747c; }
+  .flow { display: flex; flex-direction: column; align-items: center; }
+  .box {
+    background: #f8fafb; border: 1.5px solid #d5dfe3; border-radius: 6px;
+    padding: 12px 20px; text-align: center; line-height: 1.55;
+    font-size: 14px; color: #223038; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .box.title-box { background: #f2f7f8; border-color: #6fa7aa; font-weight: 700; font-size: 15px; min-width: 380px; }
+  .box.accent { background: #eef6f6; border-color: #6fa7aa; }
+  .box.full { width: 920px; }
+  .box strong { font-weight: 700; color: #162329; }
+  .box .sub { display: block; font-size: 12.5px; color: #52646d; margin-top: 3px; }
+  .badge {
+    display: inline-block; background: #6fa7aa; color: #ffffff;
+    font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 3px;
+    margin-right: 6px; vertical-align: 1px;
+  }
+  .arrow-v { width: 1.5px; height: 20px; background: #8c9aa3; position: relative; }
+  .arrow-v::after {
+    content: ""; position: absolute; bottom: -1px; left: -4.5px;
+    border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid #8c9aa3;
+  }
+  .branch-top { width: 100%; position: relative; height: 42px; }
+  .branch-top .stem { position: absolute; left: 50%; top: 0; width: 1.5px; height: 16px; background: #8c9aa3; }
+  .branch-top .hbar { position: absolute; left: 24.5%; right: 24.5%; top: 16px; height: 1.5px; background: #8c9aa3; }
+  .branch-top .leg-l, .branch-top .leg-r { position: absolute; top: 16px; width: 1.5px; height: 26px; background: #8c9aa3; }
+  .branch-top .leg-l { left: 24.5%; }
+  .branch-top .leg-r { right: 24.5%; }
+  .branch-top .leg-l::after, .branch-top .leg-r::after {
+    content: ""; position: absolute; bottom: -1px; left: -4.5px;
+    border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid #8c9aa3;
+  }
+  .tag {
+    position: absolute; top: 4px; background: #ffffff; border: 1px solid #d5dfe3;
+    border-radius: 4px; padding: 2px 10px; font-size: 12px; color: #4f6069;
+  }
+  .tag.left { left: 13%; }
+  .tag.right { right: 14%; }
+  .cols { display: flex; width: 100%; gap: 28px; align-items: flex-start; }
+  .col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+  .col .box { width: 100%; }
+  .merge { width: 100%; position: relative; height: 34px; }
+  .merge .leg-l, .merge .leg-r { position: absolute; top: 0; width: 1.5px; height: 15px; background: #8c9aa3; }
+  .merge .leg-l { left: 24.5%; }
+  .merge .leg-r { right: 24.5%; }
+  .merge .hbar { position: absolute; left: 24.5%; right: 24.5%; top: 15px; height: 1.5px; background: #8c9aa3; }
+  .merge .stem { position: absolute; left: 50%; top: 15px; width: 1.5px; height: 19px; background: #8c9aa3; }
+  .merge .stem::after {
+    content: ""; position: absolute; bottom: -1px; left: -4.5px;
+    border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 7px solid #8c9aa3;
+  }
+  .mp-row { display: flex; width: 920px; gap: 18px; align-items: stretch; }
+  .mp-main { flex: 1.55; display: flex; flex-direction: column; align-items: center; }
+  .mp-main .box { width: 100%; }
+  .mp-side { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .mp-side .box {
+    width: 100%; background: #fdf9f3; border-color: #d9b98b;
+    text-align: left; padding: 16px 18px;
+  }
+  .footer-note { margin-top: 22px; text-align: center; font-size: 12px; color: #7c8d96; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>他山公众号编辑排版与发布 Skill 完整工作流（v1.8.0）</h1>
+    <p>github.com/TashanGKD/tashan-wechat-skills · 6 阶段解耦契约（workflows/PIPELINE.md）· 任意阶段独立切入或一键跑通</p>
+  </div>
+
+  <div class="flow">
+    <div class="box"><strong>用户输入</strong>：Word / Markdown / HTML / 已有公众号链接 / 写作主题</div>
+    <div class="arrow-v"></div>
+    <div class="box title-box">wechat-article-writer v1.8.0 双入口路由</div>
+
+    <div class="branch-top">
+      <div class="stem"></div>
+      <div class="hbar"></div>
+      <div class="leg-l"></div>
+      <div class="leg-r"></div>
+      <div class="tag left">已有完整文稿，只转排版 / 发推送</div>
+      <div class="tag right">新写 / 改写 / 补全 / 深度长文</div>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <div class="box accent"><span class="badge">Stage 1</span><strong>模式 A：mode=wechat_convert（忠实转换快通道）</strong></div>
+        <div class="arrow-v"></div>
+        <div class="box"><strong>1. 忠实提取原文与原图</strong><span class="sub">逐段保留原文措辞与链接，绝不二次创作、不编造署名</span></div>
+        <div class="arrow-v"></div>
+        <div class="box"><strong>2. 对照 52 篇分类定稿 HTML 参考库选版式</strong><span class="sub">科教长文(15) · 活动通知(13) · 赛事招募(9) · 新闻稿(8) · 产品发布(7)</span></div>
+        <div class="arrow-v"></div>
+        <div class="box"><strong>3. 生成微信纯内联 HTML + 注入协会通用尾部</strong><span class="sub">他山蓝绿 rgb(111,167,170) + scripts/add_footer.py（Logo/简介/二维码）</span></div>
+      </div>
+
+      <div class="col">
+        <div class="box accent"><span class="badge">Stage 1</span><strong>模式 B：mode=article → document-pipeline</strong></div>
+        <div class="arrow-v"></div>
+        <div class="box"><strong>调研起草 + 逻辑与事实核对</strong><span class="sub">读风格手册 WG · 支持半成品补全 · 严格禁用 AI 腔</span></div>
+        <div class="arrow-v"></div>
+        <div class="box"><strong>配图生图 + 五轮审稿（均可选）</strong><span class="sub">ai-image-generator 配图 · article-proofreading 审稿 · 引用上标对齐</span></div>
+        <div class="arrow-v"></div>
+        <div class="box"><strong>导出微信纯内联 HTML + 注入协会通用尾部</strong><span class="sub">scripts/add_footer.py 自动嵌入 TA SHAN Logo 与公众号二维码</span></div>
+      </div>
+    </div>
+
+    <div class="merge">
+      <div class="leg-l"></div>
+      <div class="leg-r"></div>
+      <div class="hbar"></div>
+      <div class="stem"></div>
+    </div>
+
+    <div class="box full accent">
+      <span class="badge">Stage 2</span><strong>公网在线预览与一键复制包（scripts/build_preview.py）</strong>
+      <span class="sub">手机 375px / 微信 677px 切换 +「一键复制正文」+ 自动拆图转 HTTPS 解决多图粘贴失败（支持 --serve 本地预览 / --publish 推静态站）</span>
+    </div>
+    <div class="arrow-v"></div>
+
+    <div class="mp-row">
+      <div class="mp-main">
+        <div class="box">
+          <span class="badge">Stage 3</span><strong>公众号后台登录与建草稿（mp.weixin.qq.com）</strong>
+          <span class="sub">核对账号 → 填标题/作者/摘要/原文链接 → 无损粘贴正文并去重顶部标题 → 核验全图转存 mmbiz.qpic.cn（0 裂图）→ 2.35:1 选封面 → 保存草稿（绝不点一键排版）</span>
+        </div>
+        <div class="arrow-v"></div>
+        <div class="box accent">
+          <span class="badge">Stage 4</span><strong>草稿验收与官方手机预览（⚠️ 与 Stage 3 强制连贯执行）</strong>
+          <span class="sub">① 截「草稿已保存验收图」发出；② 立刻点底部「预览」截官方「使用微信扫码预览」二维码发出（默认终点，等审阅确认）</span>
+        </div>
+        <div class="arrow-v"></div>
+        <div class="box">
+          <span class="badge">Stage 5–6</span><strong>授权后正式发表 →（可选）社群批量转发</strong>
+          <span class="sub">仅在明确授权后点「发表」并投递管理员扫码验证图；发布后可插拔对接 tashan-ai-secretary 批量转发至目标社群</span>
+        </div>
+      </div>
+
+      <div class="mp-side">
+        <div class="box">
+          <strong>统一扫码与截图投递通道（两级解耦）</strong>
+          <span class="sub" style="margin-top:8px;color:#4a3d2b;line-height:1.75;">
+            流程中 <strong>4 类必传图片</strong>：<br>
+            ① 公众号登录二维码（Stage 3）<br>
+            ② 草稿保存验收截图（Stage 4）<br>
+            ③ 官方手机扫码预览码（Stage 4）<br>
+            ④ 最终发表验证二维码（Stage 5）<br><br>
+            <strong>投递策略（零单机硬编码）</strong>：<br>
+            • 优先：若已接入微信小号工具（如 <code>tashan-ai-secretary</code>），自动发至协作群；<br>
+            • 降级：未接小号时直接在当前 AI 对话窗展示，任何新电脑开箱即用。
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">中国科学院大学他山学科交叉创新协会 · tashan-wechat-skills v1.8.0 · 完整阶段契约见 workflows/PIPELINE.md</div>
+  </div>
+</body>
+</html>
